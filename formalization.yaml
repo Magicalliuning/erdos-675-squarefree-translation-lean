@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Translation Property for the Squarefree Numbers"
+  description: >-
+    Unconditional pure-Mathlib Lean 4 formalization of Erdos675.erdos_675.variants.squarefree: the set of squarefree natural numbers has the translation property.
+  authors:
+    - "Magicalliuning"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Magicalliuning"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N25", "11A07"]
+
+sources:
+  - title: "Some unconventional problems in number theory"
+    authors:
+      - "P. Erdős"
+    type: "article"
+    location: "Math. Mag. 52 (1979), 67-70"
+    relationship: "formalizes"
+    note: "Self-contained elementary proof via primorial-squared shifts and telescoping rational union bound over prime squares."
+  - title: "Formal Conjectures: ErdosProblems/675.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/675.lean"
+    type: "formalization"
+    location: "FormalConjectures/ErdosProblems/675.lean"
+    relationship: "background"
+    license: "Apache-2.0"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalizes the full unconditional statement of Erdos675.erdos_675.variants.squarefree using only Mathlib and standard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gemini-4-neon-xhigh"]
+      framework: "Antigravity"
+      tool_setup: "Lean 4.35.0, Mathlib, lake comparator with NanoDa and con-ron"
+      cost:
+        wall_time: "under 30 minutes"
+        spend_usd: "not tracked"
+      notes: "Self-contained elementary proof via primorial-squared shifts and telescoping rational union bound over prime squares."
+
+verification:
+  lean_version: "4.35.0"
+  toolchain: "leanprover/lean4:v4.35.0"
+  mathlib_rev: "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  build_command: "lake build"
+  comparator_config: "comparator.json"
+  external_kernels:
+    - "nanoda_bin"
+    - "con-ron"
+
+targets:
+  - name: "Erdos675.erdos_675.variants.squarefree"
+    source_file: "FormalConjectures/ErdosProblems/675.lean"
+    challenge_file: "Challenge.lean"
+    solution_file: "Solution.lean"
+    status: "proved"
